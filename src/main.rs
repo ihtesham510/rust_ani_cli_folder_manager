@@ -62,11 +62,16 @@ async fn main() -> io::Result<()> {
             })
         })
         .collect();
+    let total_handlers = handles.iter().clone().len();
 
     for handle in handles {
         handle.await.unwrap();
     }
-
+    if total_handlers == 0 {
+        println!("Nothing to move all set");
+    } else {
+        println!("Moved {} files", total_handlers);
+    }
     Ok(())
 }
 
